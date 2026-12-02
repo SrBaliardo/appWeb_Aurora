@@ -1268,4 +1268,7 @@ export default {
   "Desenvolvido por": "Powered by",
   "Histórias em inglês": "Stories in English",
   "Histórias em espanhol": "Stories in Spanish",
+  "Comprar na Amazon": "Buy on Amazon",
+  "Comprar {titulo} na Amazon (abre em nova aba)":
+    "Buy {titulo} on Amazon (opens in a new tab)",
 };

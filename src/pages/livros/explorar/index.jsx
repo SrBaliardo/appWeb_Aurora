@@ -56,13 +56,31 @@ export default function Livros() {
       <S.Subtitulo>{t("Conheça a coleção")}</S.Subtitulo>
       <S.Grade>
         {livros.map((livro) => (
-          <S.Livro key={livro.id}>
+          <S.Livro
+            key={livro.id}
+            as={livro.compra ? "a" : "article"}
+            href={livro.compra || undefined}
+            target={livro.compra ? "_blank" : undefined}
+            rel={livro.compra ? "noopener noreferrer" : undefined}
+            $compravel={Boolean(livro.compra)}
+            aria-label={
+              livro.compra
+                ? t("Comprar {titulo} na Amazon (abre em nova aba)", {
+                    titulo: livro.titulo,
+                  })
+                : undefined
+            }
+          >
             <img loading="lazy" src={livro.capa} alt={livro.titulo} />
             <h3 lang={livro.idioma}>{livro.titulo}</h3>
             {livro.gratuito ? (
               <S.Botao variant="contained" onClick={leitura.abrir}>
                 {t("Vamos ler")}
               </S.Botao>
+            ) : livro.compra ? (
+              <S.Sacola aria-hidden="true" title={t("Comprar na Amazon")}>
+                <Icone nome="sacola" tamanho={27} />
+              </S.Sacola>
             ) : (
               <BotaoBloqueado
                 rotulo={t("Leitura indisponível para {titulo}", {

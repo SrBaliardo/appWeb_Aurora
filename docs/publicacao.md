@@ -6,7 +6,7 @@ Versionar `src/`, `public/`, `tests/`, `scripts/`, `docs/`, configurações, REA
 
 Os 526 arquivos originais foram movidos para `materiais-originais/`, preservando os nomes e a estrutura interna de `livrosColorir/`. `inventario-sha256.json` nessa pasta registra tamanho/hash dos arquivos, conferidos após a movimentação. Essa pasta precisa de backup próprio: Git não a protege. As referências auxiliares do lago e riacho ficam em `materiais-originais/referencias-visuais/`.
 
-`public/` é inteiramente público. Contém seis capas de livros e seis capas de Aurora Goodies por idioma, os retratos e a arte usados pela plataforma e somente os interiores/PDFs gratuitos do Bosque. São seis PDFs gratuitos no total, dois por idioma; os demais volumes publicam somente capas. As máscaras v1 continuam necessárias para recuperar pinturas antigas; não são sobras. As fontes editoriais não são necessárias para instalar, testar, construir ou executar o site. Veja [as edições por idioma e seu manifesto](livros-idiomas.md).
+`public/` é inteiramente público. Contém sete capas de livros e seis capas de Aurora Goodies por idioma, os retratos e a arte usados pela plataforma e somente os interiores/PDFs gratuitos do Bosque. São seis PDFs gratuitos no total, dois por idioma; os demais volumes publicam somente capas. As máscaras v1 continuam necessárias para recuperar pinturas antigas; não são sobras. As fontes editoriais não são necessárias para instalar, testar, construir ou executar o site. Veja [as edições por idioma e seu manifesto](livros-idiomas.md).
 
 SHA-256 dos downloads gratuitos em português, congelados nos testes (traduções registradas em `scripts/traducoes/manifesto.json`):
 

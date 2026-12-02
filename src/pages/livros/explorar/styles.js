@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 import Button from "@mui/material/Button";
 
 export const Intro = styled.header`
@@ -149,12 +149,77 @@ export const Grade = styled.div`
   }
 `;
 
+const balancarSacola = keyframes`
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  55% { transform: rotate(9deg); }
+  80% { transform: rotate(-4deg); }
+`;
+
+export const Sacola = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #e8b75d;
+  border-radius: 14px;
+  background: #fff0c5;
+  && {
+    color: #95541c;
+  }
+
+  svg {
+    transform-origin: center 5px;
+  }
+`;
+
 export const Livro = styled.article`
+  display: block;
+  color: inherit;
+  text-decoration: none;
   padding: 15px;
   background: #fffdf4;
   border: 1px solid #e5dfbb;
   border-radius: 21px;
   box-shadow: 0 4px 0 #eee3bb;
+
+  ${({ $compravel }) =>
+    $compravel &&
+    css`
+      cursor: pointer;
+      transition:
+        transform 180ms ease,
+        box-shadow 180ms ease;
+
+      &:hover,
+      &:focus-visible {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 0 #eee3bb;
+
+        ${Sacola} svg {
+          animation: ${balancarSacola} 650ms ease-in-out;
+        }
+      }
+
+      &:focus-visible {
+        outline: 3px solid #188548;
+        outline-offset: 4px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover,
+        &:focus-visible {
+          transform: none;
+
+          ${Sacola} svg {
+            animation: none;
+          }
+        }
+      }
+    `}
 
   img {
     display: block;

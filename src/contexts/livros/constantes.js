@@ -13,4 +13,16 @@ export const LIVROS = [
   },
   { id: "estacoes", titulo: "A Aventura das Quatro Estações" },
   { id: "misterio", titulo: "O Mistério do Brilha-Escuro" },
+  { id: "natal", titulo: "A Aventura de Natal e a Estrela do Bosque" },
 ];
+
+export const COMPRAS = {
+  "pt-BR": {
+    amizade: "https://www.amazon.com.br/dp/B0HSM4BHWL",
+    natal: "https://www.amazon.com.br/dp/B0GXX4T4C8",
+  },
+  "en-US": {
+    amizade: "https://www.amazon.com/dp/B0HSM292N1",
+    natal: "https://www.amazon.com/dp/B0H4Z411HS",
+  },
+};

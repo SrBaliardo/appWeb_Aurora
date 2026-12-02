@@ -1,4 +1,10 @@
 const caminhos = {
+  sacola: (
+    <>
+      <path d="M5 7h14l2 14H3ZM8 8V6a4 4 0 0 1 8 0v2" />
+      <path d="M8 12c1 3 7 3 8 0" />
+    </>
+  ),
   balde: (
     <>
       <path d="m5 4 10 10M10 3l9 9-8 8a3 3 0 0 1-4 0l-4-4a3 3 0 0 1 0-4Z" />

@@ -1277,4 +1277,7 @@ export default {
   "Desenvolvido por": "Desarrollado por",
   "Histórias em inglês": "Historias en inglés",
   "Histórias em espanhol": "Historias en español",
+  "Comprar na Amazon": "Comprar en Amazon",
+  "Comprar {titulo} na Amazon (abre em nova aba)":
+    "Comprar {titulo} en Amazon (se abre en una pestaña nueva)",
 };

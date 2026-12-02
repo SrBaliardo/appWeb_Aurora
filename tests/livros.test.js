@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 
 test("somente o Bosque disponibiliza páginas internas para leitura", () => {
   const livros = construirCatalogo(LIVROS);
-  assert.equal(livros.length, 6);
+  assert.equal(livros.length, 7);
   assert.deepEqual(
     livros.filter((livro) => livro.paginas.length).map((livro) => livro.id),
     ["bosque"],

@@ -14,10 +14,10 @@ import en from "../src/contexts/interface/mensagens/en-US.js";
 import es from "../src/contexts/interface/mensagens/es-ES.js";
 
 for (const idioma of ["en-US", "es-ES"]) {
-  test(`${idioma}: seis capas traduzidas, leitura completa e somente os PDFs gratuitos do Bosque`, () => {
+  test(`${idioma}: sete livros, seis Goodies e somente os PDFs gratuitos do Bosque`, () => {
     const { livros, livroGratuito } = useLivros(idioma);
     const colorir = useColorir(idioma);
-    assert.equal(livros.length, 6);
+    assert.equal(livros.length, 7);
     assert.equal(colorir.livros.length, 6);
     assert.equal(
       livroGratuito.titulo,
@@ -62,7 +62,7 @@ for (const idioma of ["en-US", "es-ES"]) {
       "bosque",
       "capas",
     ]);
-    assert.equal(readdirSync(`public/books/${idioma}/covers`).length, 6);
+    assert.equal(readdirSync(`public/books/${idioma}/covers`).length, 7);
     assert.equal(readdirSync(`public/colorir/${idioma}/capas`).length, 6);
     const portugues = useColorir().livroGratuito.paginas;
     assert.deepEqual(
@@ -126,7 +126,7 @@ for (const idioma of ["pt-BR", "en-US", "es-ES"]) {
     ]) {
       const arvore = pagina(tipo, idioma),
         cards = arvore.filter((e) => e.type === "Livro");
-      assert.equal(cards.length, 6);
+      assert.equal(cards.length, tipo === "livros" ? 7 : 6);
       assert.equal(
         arvore.find((e) => e.type === "Download").props.href,
         catalogo.livroGratuito.download,
@@ -153,8 +153,77 @@ for (const idioma of ["pt-BR", "en-US", "es-ES"]) {
       pagina("inicio", idioma, 2).find((e) => e.type === "img").props.src,
       colorir.livroGratuito.capa,
     );
+    const cardsLivros = pagina("livros", idioma).filter(
+      (e) => e.type === "Livro",
+    );
+    for (const [indice, card] of cardsLivros.entries()) {
+      const livro = livros.livros[indice];
+      const sacolas = elementos(card).filter((e) => e.type === "Sacola");
+      if (livro.compra) {
+        assert.equal(card.props.as, "a");
+        assert.equal(card.props.href, livro.compra);
+        assert.equal(card.props.target, "_blank");
+        assert.equal(card.props.rel, "noopener noreferrer");
+        assert.equal(sacolas.length, 1);
+        assert.equal(sacolas[0].props["aria-hidden"], "true");
+        assert.equal(
+          card.props["aria-label"],
+          idioma === "pt-BR"
+            ? `Comprar ${livro.titulo} na Amazon (abre em nova aba)`
+            : `Buy ${livro.titulo} on Amazon (opens in a new tab)`,
+        );
+        assert.ok(
+          !elementos(card).some((e) => e.type === "Botao"),
+          "o card e a sacola são um único link, sem botão interativo aninhado",
+        );
+      } else {
+        assert.equal(card.props.as, "article");
+        assert.equal(card.props.href, undefined);
+        assert.equal(sacolas.length, 0);
+      }
+    }
+    assert.equal(
+      cardsLivros.filter((e) => e.props.href).length,
+      idioma === "es-ES" ? 0 : 2,
+    );
   });
 }
+
+test("somente Amizade e Natal têm compra e os quatro destinos correspondem à edição", () => {
+  const catalogos = [
+    useLivros("pt-BR"),
+    useLivros("en-US"),
+    useLivros("es-ES"),
+  ];
+  const destinos = [
+    {
+      amizade: "https://www.amazon.com.br/dp/B0HSM4BHWL",
+      natal: "https://www.amazon.com.br/dp/B0GXX4T4C8",
+    },
+    {
+      amizade: "https://www.amazon.com/dp/B0HSM292N1",
+      natal: "https://www.amazon.com/dp/B0H4Z411HS",
+    },
+    {},
+  ];
+  for (const [indice, catalogo] of catalogos.entries()) {
+    assert.deepEqual(
+      Object.fromEntries(
+        catalogo.livros.filter((l) => l.compra).map((l) => [l.id, l.compra]),
+      ),
+      destinos[indice],
+    );
+    const natal = catalogo.livros.find((l) => l.id === "natal");
+    assert.ok(existsSync(`public${natal.capa}`));
+    assert.equal(natal.download, null);
+    assert.deepEqual(natal.paginas, []);
+  }
+  assert.deepEqual(
+    useColorir().livros.map((livro) => livro.id),
+    ["bosque", "amizade", "misterio", "alfabeto", "comilona", "estacoes"],
+    "a coleção de Goodies mantém seus seis volumes",
+  );
+});
 
 test("idioma desconhecido preserva o catálogo português e seus caminhos públicos", () => {
   assert.equal(

@@ -25,7 +25,7 @@ $raiz=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $fontesRaiz=(Resolve-Path -LiteralPath $Fontes).Path
 function Destino($relativo){$p=[IO.Path]::GetFullPath((Join-Path $raiz $relativo));if(-not $p.StartsWith($raiz+[IO.Path]::DirectorySeparatorChar)){throw 'Destino fora do projeto'};$p}
 function Pasta($relativo){$p=Destino $relativo;New-Item -ItemType Directory -Path $p -Force | Out-Null;$p}
-$volumes=[ordered]@{bosque='Bosque';amizade='Amizade';misterio='Brilha_Escuro';alfabeto='Alfabeto';comilona='Comilona';estacoes='Quatro_Estacoes'}
+$volumes=[ordered]@{bosque='Bosque';amizade='Amizade';misterio='Brilha_Escuro';alfabeto='Alfabeto';comilona='Comilona';estacoes='Quatro_Estacoes';natal='Natal'}
 $numeros=@{bosque=1;amizade=2;misterio=3;alfabeto=4;comilona=5;estacoes=6}
 $idiomas=[ordered]@{'en-US'=@('en','ingles','The-Woods-Are-Calling');'es-ES'=@('es','espanhol','El-Bosque-Nos-Llama')}
 $goodiesRaiz=Join-Path $fontesRaiz 'Aurora_Goodies_Traducoes_v1'
@@ -38,8 +38,14 @@ foreach($idioma in $idiomas.Keys){
  $capasGoodies=Pasta "public/colorir/$idioma/capas";$downloadsGoodies=Pasta "public/colorir/$idioma/bosque"
  foreach($id in $volumes.Keys){
   $fonteLivro=Join-Path $fontesRaiz ('Traducoes_'+$volumes[$id]+'_v1')
-  $meta=Get-Content -LiteralPath (Join-Path $fonteLivro 'producao/metadados.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-  $edicao=$meta.$sigla
+  if($id -eq 'natal'){
+   $meta=Get-Content -LiteralPath (Join-Path $fonteLivro 'producao/edicoes.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+   $idiomaNatal=if($sigla -eq 'es'){'es'}else{'en-US'}
+   $edicao=@($meta | Where-Object {$_.lang -eq $idiomaNatal})[0]
+  }else{
+   $meta=Get-Content -LiteralPath (Join-Path $fonteLivro 'producao/metadados.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+   $edicao=$meta.$sigla
+  }
   $pdf=@(Get-ChildItem -LiteralPath (Join-Path $fonteLivro $pastaIdioma) -File -Filter '*.pdf' | Sort-Object @{Expression={if($_.BaseName -match '_v(\d+)$'){[int]$Matches[1]}else{0}};Descending=$true})[0]
   if(-not $pdf){throw "PDF ausente: $id/$idioma"}
   $hash=(Get-FileHash -LiteralPath $pdf.FullName -Algorithm SHA256).Hash
@@ -56,6 +62,7 @@ foreach($idioma in $idiomas.Keys){
   $edicoesLivros[$idioma][$id]=$dados
   $manifesto+= [ordered]@{tipo='livro';id=$id;idioma=$idioma;origem=$pdf.FullName.Substring($fontesRaiz.Length+1);sha256=$hash;paginas=$doc.PageCount;publicadoCompleto=($id -eq 'bosque')}
   if((Get-FileHash -LiteralPath $pdf.FullName -Algorithm SHA256).Hash -ne $hash){throw 'Original alterado'}
+  if($id -eq 'natal'){Write-Output "$idioma natal: capa pronta, sem Goodies";continue}
   $g=@($goodiesManifesto.livros | Where-Object {$_.livro -eq $numeros[$id] -and $_.idioma -eq $sigla})[0]
   $pdfGoodies=Get-Item -LiteralPath (Join-Path $goodiesRaiz $g.pdf)
   $hashGoodies=(Get-FileHash -LiteralPath $pdfGoodies.FullName -Algorithm SHA256).Hash
@@ -80,4 +87,4 @@ $utf8=New-Object Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Destino 'src/contexts/colorir/edicoes.js'),('export const EDICOES = '+($edicoesGoodies | ConvertTo-Json -Depth 8)+";`n"),$utf8)
 $relatorios=Pasta 'scripts/traducoes'
 [IO.File]::WriteAllText((Join-Path $relatorios 'manifesto.json'),($manifesto | ConvertTo-Json -Depth 5),$utf8)
-Write-Output 'Publicadas 24 capas, 76 paginas de leitura e 4 PDFs gratuitos; originais preservados.'
+Write-Output 'Publicadas 26 capas, 76 paginas de leitura e 4 PDFs gratuitos; originais preservados. Para a capa portuguesa do Natal, use preparar-capas-natal.ps1.'

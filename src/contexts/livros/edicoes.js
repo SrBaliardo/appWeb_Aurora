@@ -1,5 +1,9 @@
 export const EDICOES = {
   "en-US": {
+    natal: {
+      titulo: "The Christmas Adventure and the Woodland Star",
+      idioma: "en-US",
+    },
     bosque: {
       titulo: "The Woods Are Calling",
       idioma: "en-US",
@@ -32,6 +36,10 @@ export const EDICOES = {
     },
   },
   "es-ES": {
+    natal: {
+      titulo: "La Aventura de Navidad y la Estrella del Bosque",
+      idioma: "es",
+    },
     bosque: {
       titulo: "El bosque nos llama",
       idioma: "es-419",

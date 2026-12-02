@@ -5,8 +5,8 @@ A interface seleciona a edição em pt-BR, en-US ou es-ES. As edições espanhol
 ## Conteúdo público
 
 - Português mantém os caminhos, PDFs, capas e páginas anteriores.
-- Inglês e espanhol: seis capas ilustradas e seis capas Goodies por idioma; 38 páginas de leitura do Bosque por idioma; PDF ilustrado gratuito do Bosque e PDF Goodies gratuito do Bosque por idioma.
-- Todos os outros volumes continuam mostrando apenas suas capas. Nenhum PDF ou interior desses volumes é copiado para public.
+- Inglês e espanhol: sete capas ilustradas e seis capas Goodies por idioma; 38 páginas de leitura do Bosque por idioma; PDF ilustrado gratuito do Bosque e PDF Goodies gratuito do Bosque por idioma.
+- Todos os outros volumes mostram apenas suas capas. Amizade e Natal oferecem compra na Amazon em português e inglês. Sem link espanhol, o cadeado permanece nessa edição. Nenhum PDF ou interior desses volumes é copiado para public.
 - Goodies compartilham os mesmos 32 desenhos, miniaturas, máscaras e IDs entre idiomas. Somente capas, títulos e download mudam; IndexedDB e pinturas antigas permanecem compatíveis.
 
 Banners, cards, títulos, indicação do idioma, leitor e downloads acompanham o idioma da interface, independentemente do idioma escolhido para responder aos jogos. A página de colorir permanece montada ao trocar idioma para preservar a pintura em andamento e os títulos personalizados.
@@ -23,6 +23,8 @@ O script lê os PDFs sem modificá-los, usa a maior versão numérica de cada pa
 `scripts/traducoes/manifesto.json` registra versões, páginas, hashes e quais volumes foram publicados completos. `contexts/livros/edicoes.js` e `contexts/colorir/edicoes.js` contêm somente os metadados públicos necessários. Os builders compõem os contratos e as fachadas mantêm catálogos estáveis por idioma. O banner Goodies escolhe sua imagem localizada sem importar o motor de pintura na entrada da aplicação.
 
 Os downloads são cópias íntegras dos originais. Capas e páginas são derivados para exibição web. Nenhum desenho ou máscara foi recriado. Fontes editoriais externas permanecem em FINALS e não são necessárias para instalar, testar ou construir o site.
+
+Natal tem as três capas em `public/books/`, sem Aurora Goodies. Para regenerar somente essas capas, use `scripts/preparar-capas-natal.ps1 -Fontes <FINALS>`. A origem portuguesa é a maior versão numérica em `Livro_Ilustrado_Natal`; inglês e espanhol usam `Traducoes_Natal_v1/producao/entrega_validada.json`. O manifesto `scripts/traducoes/natal.json` registra as fontes e hashes. O script geral de traduções também reconhece Natal, sem buscar Goodies desse volume.
 
 ## Validação
 

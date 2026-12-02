@@ -1,0 +1,26 @@
+[
+    {
+        "id":  "natal",
+        "idioma":  "pt-BR",
+        "origem":  "Livro_Ilustrado_Natal\\A_Aventura_de_Natal_e_a_Estrela_do_Bosque_ILUSTRADO_v14.pdf",
+        "sha256":  "bc0316f618a2be45a8486ee8b423f70b0dd04addcbfbff5f68246566fbbfbb13",
+        "paginas":  36,
+        "publicadoCompleto":  false
+    },
+    {
+        "id":  "natal",
+        "idioma":  "en-US",
+        "origem":  "Traducoes_Natal_v1\\ingles\\The_Christmas_Adventure_and_the_Woodland_Star_ILUSTRADO_EN_v1.pdf",
+        "sha256":  "7d5847248d5b28d1c913ec60509acaea8d94560b0daeeac9da0eb51eba252c2d",
+        "paginas":  36,
+        "publicadoCompleto":  false
+    },
+    {
+        "id":  "natal",
+        "idioma":  "es-ES",
+        "origem":  "Traducoes_Natal_v1\\espanhol\\La_Aventura_de_Navidad_y_la_Estrella_del_Bosque_ILUSTRADO_ES_v1.pdf",
+        "sha256":  "eddabe79a1501fc477380d30d23cd02296dc718f673072e6971545632b9726ce",
+        "paginas":  36,
+        "publicadoCompleto":  false
+    }
+]
