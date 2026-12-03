@@ -20,9 +20,11 @@ export const COMPRAS = {
   "pt-BR": {
     amizade: "https://www.amazon.com.br/dp/B0HSM4BHWL",
     natal: "https://www.amazon.com.br/dp/B0GXX4T4C8",
+    misterio: "https://www.amazon.com.br/dp/B0H8WP7LLB",
   },
   "en-US": {
     amizade: "https://www.amazon.com/dp/B0HSM292N1",
     natal: "https://www.amazon.com/dp/B0H4Z411HS",
+    misterio: "https://www.amazon.com/dp/B0HB39CDSJ",
   },
 };

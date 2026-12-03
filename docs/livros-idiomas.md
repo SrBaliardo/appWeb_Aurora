@@ -6,7 +6,7 @@ A interface seleciona a edição em pt-BR, en-US ou es-ES. As edições espanhol
 
 - Português mantém os caminhos, PDFs, capas e páginas anteriores.
 - Inglês e espanhol: sete capas ilustradas e seis capas Goodies por idioma; 38 páginas de leitura do Bosque por idioma; PDF ilustrado gratuito do Bosque e PDF Goodies gratuito do Bosque por idioma.
-- Todos os outros volumes mostram apenas suas capas. Amizade e Natal oferecem compra na Amazon em português e inglês. Sem link espanhol, o cadeado permanece nessa edição. Nenhum PDF ou interior desses volumes é copiado para public.
+- Todos os outros volumes mostram apenas suas capas. Amizade, Natal e Mistério do Brilha-Escuro oferecem compra na Amazon em português e inglês. Sem link espanhol, o cadeado permanece nessa edição. Nenhum PDF ou interior desses volumes é copiado para public.
 - Goodies compartilham os mesmos 32 desenhos, miniaturas, máscaras e IDs entre idiomas. Somente capas, títulos e download mudam; IndexedDB e pinturas antigas permanecem compatíveis.
 
 Banners, cards, títulos, indicação do idioma, leitor e downloads acompanham o idioma da interface, independentemente do idioma escolhido para responder aos jogos. A página de colorir permanece montada ao trocar idioma para preservar a pintura em andamento e os títulos personalizados.

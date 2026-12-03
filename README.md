@@ -1,4 +1,4 @@
-﻿# Aventuras da Aurora 🌿
+# Aventuras da Aurora 🌿
 
 Um espaço para crianças de **5 a 8 anos** aprenderem brincando no universo dos livros da Aurora: jogos educativos, histórias ilustradas e desenhos para colorir.
 
@@ -30,7 +30,7 @@ Nos jogos com conteúdo linguístico, as bandeiras permitem praticar palavras em
 
 ### Livros e Aurora Goodies
 
-- **Livros:** conheça os sete volumes da coleção, incluindo a aventura de Natal. *O Bosque Está Chamando* oferece leitura gratuita das 38 páginas, com navegação e zoom, além do PDF para baixar. Amizade e Natal têm links de compra na Amazon para as edições em português e inglês; clique no card ou na sacola para abrir a edição em outra aba.
+- **Livros:** conheça os sete volumes da coleção, incluindo a aventura de Natal. *O Bosque Está Chamando* oferece leitura gratuita das 38 páginas, com navegação e zoom, além do PDF para baixar. Amizade, Natal e Mistério do Brilha-Escuro têm links de compra na Amazon para as edições em português e inglês; clique no card ou na sacola para abrir a edição em outra aba.
 - **Colorir:** o Aurora Goodies do Bosque oferece 32 desenhos, paleta, balde de tinta, pincel limitado à região, desfazer, ampliação e download da pintura. Também é possível baixar o PDF para imprimir.
 - **Três idiomas:** capas, títulos, páginas de leitura e PDFs gratuitos acompanham o idioma da interface. Os demais volumes apresentam somente capa e título.
 
