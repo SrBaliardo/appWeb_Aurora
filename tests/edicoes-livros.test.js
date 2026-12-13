@@ -184,12 +184,12 @@ for (const idioma of ["pt-BR", "en-US", "es-ES"]) {
     }
     assert.equal(
       cardsLivros.filter((e) => e.props.href).length,
-      idioma === "es-ES" ? 0 : 3,
+      idioma === "es-ES" ? 0 : 4,
     );
   });
 }
 
-test("Amizade, Natal e Mistério têm compra e os seis destinos correspondem à edição", () => {
+test("os links de compra correspondem ao livro e à edição selecionada", () => {
   const catalogos = [
     useLivros("pt-BR"),
     useLivros("en-US"),
@@ -200,11 +200,13 @@ test("Amizade, Natal e Mistério têm compra e os seis destinos correspondem à 
       amizade: "https://www.amazon.com.br/dp/B0HSM4BHWL",
       natal: "https://www.amazon.com.br/dp/B0GXX4T4C8",
       misterio: "https://www.amazon.com.br/dp/B0H8WP7LLB",
+      alfabeto: "https://www.amazon.com.br/dp/B0HVQYKVRK",
     },
     {
       amizade: "https://www.amazon.com/dp/B0HSM292N1",
       natal: "https://www.amazon.com/dp/B0H4Z411HS",
       misterio: "https://www.amazon.com/dp/B0HB39CDSJ",
+      alfabeto: "https://www.amazon.com/dp/B0HVR2G82V",
     },
     {},
   ];

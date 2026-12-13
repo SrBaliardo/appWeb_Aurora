@@ -21,10 +21,12 @@ export const COMPRAS = {
     amizade: "https://www.amazon.com.br/dp/B0HSM4BHWL",
     natal: "https://www.amazon.com.br/dp/B0GXX4T4C8",
     misterio: "https://www.amazon.com.br/dp/B0H8WP7LLB",
+    alfabeto: "https://www.amazon.com.br/dp/B0HVQYKVRK",
   },
   "en-US": {
     amizade: "https://www.amazon.com/dp/B0HSM292N1",
     natal: "https://www.amazon.com/dp/B0H4Z411HS",
     misterio: "https://www.amazon.com/dp/B0HB39CDSJ",
+    alfabeto: "https://www.amazon.com/dp/B0HVR2G82V",
   },
 };
