@@ -30,7 +30,7 @@ Nos jogos com conteúdo linguístico, as bandeiras permitem praticar palavras em
 
 ### Livros e Aurora Goodies
 
-- **Livros:** conheça os sete volumes da coleção, incluindo a aventura de Natal. *O Bosque Está Chamando* oferece leitura gratuita das 38 páginas, com navegação e zoom, além do PDF para baixar. Amizade, Natal, Mistério do Brilha-Escuro e Alfabeto têm links de compra na Amazon para as edições em português e inglês; clique no card ou na sacola para abrir a edição em outra aba.
+- **Livros:** conheça os sete volumes da coleção, incluindo a aventura de Natal. *O Bosque Está Chamando* oferece leitura gratuita das 38 páginas, com navegação e zoom, além do PDF para baixar. Amizade, Natal, Mistério do Brilha-Escuro, Alfabeto e Comilona têm links de compra na Amazon para as edições em português e inglês; clique no card ou na sacola para abrir a edição em outra aba.
 - **Colorir:** o Aurora Goodies do Bosque oferece 32 desenhos, paleta, balde de tinta, pincel limitado à região, desfazer, ampliação e download da pintura. Também é possível baixar o PDF para imprimir.
 - **Três idiomas:** capas, títulos, páginas de leitura e PDFs gratuitos acompanham o idioma da interface. Os demais volumes apresentam somente capa e título.
 
