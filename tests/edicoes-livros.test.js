@@ -184,7 +184,7 @@ for (const idioma of ["pt-BR", "en-US", "es-ES"]) {
     }
     assert.equal(
       cardsLivros.filter((e) => e.props.href).length,
-      idioma === "es-ES" ? 0 : 5,
+      idioma === "es-ES" ? 0 : 6,
     );
   });
 }
@@ -202,6 +202,7 @@ test("os links de compra correspondem ao livro e à edição selecionada", () =>
       misterio: "https://www.amazon.com.br/dp/B0H8WP7LLB",
       alfabeto: "https://www.amazon.com.br/dp/B0HVQYKVRK",
       comilona: "https://www.amazon.com.br/dp/B0HV97DYBR",
+      estacoes: "https://www.amazon.com.br/dp/B0HXWVXX3Q",
     },
     {
       amizade: "https://www.amazon.com/dp/B0HSM292N1",
@@ -209,6 +210,7 @@ test("os links de compra correspondem ao livro e à edição selecionada", () =>
       misterio: "https://www.amazon.com/dp/B0HB39CDSJ",
       alfabeto: "https://www.amazon.com/dp/B0HVR2G82V",
       comilona: "https://www.amazon.com/dp/B0HTKD22GV",
+      estacoes: "https://www.amazon.com/dp/B0HXWK5RDL",
     },
     {},
   ];

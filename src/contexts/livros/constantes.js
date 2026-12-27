@@ -23,6 +23,7 @@ export const COMPRAS = {
     misterio: "https://www.amazon.com.br/dp/B0H8WP7LLB",
     alfabeto: "https://www.amazon.com.br/dp/B0HVQYKVRK",
     comilona: "https://www.amazon.com.br/dp/B0HV97DYBR",
+    estacoes: "https://www.amazon.com.br/dp/B0HXWVXX3Q",
   },
   "en-US": {
     amizade: "https://www.amazon.com/dp/B0HSM292N1",
@@ -30,5 +31,6 @@ export const COMPRAS = {
     misterio: "https://www.amazon.com/dp/B0HB39CDSJ",
     alfabeto: "https://www.amazon.com/dp/B0HVR2G82V",
     comilona: "https://www.amazon.com/dp/B0HTKD22GV",
+    estacoes: "https://www.amazon.com/dp/B0HXWK5RDL",
   },
 };
